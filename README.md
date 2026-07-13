@@ -1,5 +1,7 @@
 # 🎥 Matter Cameras Bridge
 
+🇺🇸 **English** | 🇪🇸 [Español](README.es.md)
+
 [![Fork of](https://img.shields.io/badge/fork%20of-patricktd%2FMatterCameras-blue?logo=github)](https://github.com/patricktd/MatterCameras)
 [![Matter](https://img.shields.io/badge/Matter-1.5-6E56CF?logo=matter&logoColor=white)](docs/MATTER-CAMERA.md)
 [![NVR](https://img.shields.io/badge/NVR-Frigate-FF6F00?logo=raspberrypi&logoColor=white)](https://frigate.video/)
@@ -7,6 +9,7 @@
 [![Node](https://img.shields.io/badge/node-22%2B-3C873A?logo=node.js&logoColor=white)](package.json)
 [![License](https://img.shields.io/badge/license-ISC-2EA44F)](package.json)
 [![Status](https://img.shields.io/badge/status-beta-yellow)](#status-beta)
+[![Tested](https://img.shields.io/badge/tested%20on-Xiaomi%2014T%20%7C%20Samsung%20QN90D-1DA1F2?logo=android&logoColor=white)](CHANGELOG.md#-fork-changes--jaaneomatter-cameras-bridge)
 
 > **Beta (pre-1.0)** — version is set in `package.json` and bumped only on release (`npm run release`). Verify with `curl http://<host>:3202/api/version`.
 
@@ -17,6 +20,12 @@
 > **Trademark notice:** Matter is a trademark of the [Connectivity Standards Alliance](https://csa-iot.org/). Matter Cameras Bridge is an independent open-source project — **not affiliated with the CSA** and **not** a Matter-certified device. It works with Matter; it is not a Matter product.
 
 **Primary test platform:** [SmartThings](https://www.smartthings.com/) (Matter 1.5 camera support), including Samsung TVs acting as a built-in SmartThings Hub. Other Matter hubs may work at the protocol level as they add camera support — see [docs/MATTER-CAMERA.md](docs/MATTER-CAMERA.md) for the feature matrix and known hub differences.
+
+**✅ Verified working on, in this fork:**
+- 📱 **Android** — Xiaomi 14T, SmartThings app live view.
+- 📺 **Samsung Smart TV** — QN90D (55"), using its built-in SmartThings Hub as the Matter controller.
+
+See [CHANGELOG.md](CHANGELOG.md#-fork-changes--jaaneomatter-cameras-bridge) for the full list of changes vs. upstream.
 
 ## 🔀 About this fork
 

@@ -4,6 +4,26 @@ All notable changes to **Matter Cameras Bridge** are documented here ([Keep a Ch
 
 ---
 
+## 🍴 Fork changes — jaaneo/Matter-Cameras-Bridge
+
+Changes in this fork relative to upstream [patricktd/MatterCameras](https://github.com/patricktd/MatterCameras). See the README's "About this fork" section for the full rationale.
+
+### Added
+
+- **Hardware-accelerated (VAAPI) H264 encoding** in go2rtc, replacing software `libx264`. Makes full-resolution live view (including 4K sources) usable instead of falling behind in real time and corrupting on-screen. Validated on an AMD iGPU (`radeonsi`); driver package swaps to Intel `iHD`/`i965` on Intel hardware.
+- **Cameras sourced from an NVR's restream** (tested with [Frigate](https://frigate.video/)) instead of a second direct RTSP connection per physical camera — avoids exceeding the concurrent-client limits many consumer cameras impose.
+
+### Changed
+
+- **go2rtc ports moved** from `8554`/`8555` to `8654`/`8655` (RTSP relay / WebRTC) to avoid a bind conflict when an NVR's own go2rtc instance already publishes the defaults on the same host.
+
+### Verified
+
+- ✅ **Android** — [Xiaomi 14T](https://www.mi.com/), SmartThings app live view.
+- ✅ **Samsung Smart TV** — **QN90D (55")**, SmartThings app + built-in SmartThings Hub acting as the Matter controller.
+
+---
+
 ## [Unreleased]
 
 ---
