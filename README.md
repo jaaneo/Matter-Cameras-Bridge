@@ -138,3 +138,7 @@ App-only on host: `./scripts/setup.sh --dev` and `docker compose up -d go2rtc`.
 
 This fork: [github.com/jaaneo/Matter-Cameras-Bridge](https://github.com/jaaneo/Matter-Cameras-Bridge)
 Upstream: [github.com/patricktd/MatterCameras](https://github.com/patricktd/MatterCameras)
+
+## 🤖 Development notes
+
+This fork's changes (VAAPI transcoding, Frigate-sourced streams, port remap, docs) were built ~15% via vibecoding with [Claude Code](https://claude.com/claude-code), on **Ubuntu 26.04 LTS**.
