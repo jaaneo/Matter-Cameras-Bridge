@@ -1,4 +1,12 @@
-# Matter Cameras Bridge
+# 🎥 Matter Cameras Bridge
+
+[![Fork of](https://img.shields.io/badge/fork%20of-patricktd%2FMatterCameras-blue?logo=github)](https://github.com/patricktd/MatterCameras)
+[![Matter](https://img.shields.io/badge/Matter-1.5-6E56CF?logo=matter&logoColor=white)](docs/MATTER-CAMERA.md)
+[![NVR](https://img.shields.io/badge/NVR-Frigate-FF6F00?logo=raspberrypi&logoColor=white)](https://frigate.video/)
+[![Transcode](https://img.shields.io/badge/transcode-VAAPI%20GPU-EA4335)](#about-this-fork)
+[![Node](https://img.shields.io/badge/node-22%2B-3C873A?logo=node.js&logoColor=white)](package.json)
+[![License](https://img.shields.io/badge/license-ISC-2EA44F)](package.json)
+[![Status](https://img.shields.io/badge/status-beta-yellow)](#status-beta)
 
 > **Beta (pre-1.0)** — version is set in `package.json` and bumped only on release (`npm run release`). Verify with `curl http://<host>:3202/api/version`.
 
@@ -10,7 +18,7 @@
 
 **Primary test platform:** [SmartThings](https://www.smartthings.com/) (Matter 1.5 camera support), including Samsung TVs acting as a built-in SmartThings Hub. Other Matter hubs may work at the protocol level as they add camera support — see [docs/MATTER-CAMERA.md](docs/MATTER-CAMERA.md) for the feature matrix and known hub differences.
 
-## About this fork
+## 🔀 About this fork
 
 This is a fork of [patricktd/MatterCameras](https://github.com/patricktd/MatterCameras), running in production against a home NVR ([Frigate](https://frigate.video/)) instead of connecting directly to cameras. It exists to work around two things a bare deployment doesn't handle out of the box:
 
@@ -25,7 +33,20 @@ This is a fork of [patricktd/MatterCameras](https://github.com/patricktd/MatterC
 
 Everything else — the Matter/matter.js bridge logic, the Web UI, motion detection, ONVIF discovery — is unmodified upstream behavior. See [docs/INSTALL.md](docs/INSTALL.md) and the other docs below for how the bridge itself works.
 
-## Architecture
+### 📷 Example deployment
+
+`data/cameras.json` is gitignored (it holds camera credentials), but here's what a real deployment behind Frigate looks like — every camera below was **added by pointing at a Frigate go2rtc stream name, not at the camera directly**:
+
+| 🏷️ Camera | 📡 Source (Frigate stream) | 🖼️ Resolution | ⚙️ Encode |
+|---|---|---|---|
+| 🚪 Recibidor | `EntradaCasa` (main) | 4K | VAAPI (GPU) |
+| 🛋️ Living | `EntradaLiving_hd` (camera's extra/subtype=2 profile) | 1080p | VAAPI (GPU) |
+| 🌳 Patio | `Patio` (main) | 4K | VAAPI (GPU) |
+| 🖥️ Oficina | `Oficina_sub` | SD | VAAPI (GPU) |
+
+Picking the right Frigate stream per camera matters: not every camera exposes a mid-resolution "extra stream," and pushing a 4K source through *software* encoding is what causes the corrupted/blocky live view mentioned above — GPU (VAAPI) encoding is what makes 4K and 1080p usable here.
+
+## 🏗️ Architecture
 
 ```
 Cameras → Frigate (NVR + its own go2rtc restream, port 8554/8555)
