@@ -4,8 +4,8 @@
 #   3202  — Web UI
 #   3203  — go2rtc API
 #   5550  — Matter (TCP/UDP)
-#   8554  — go2rtc RTSP relay
-#   8555  — WebRTC (TCP/UDP)
+#   8654  — go2rtc RTSP relay (moved from 8554: conflicts with Frigate's own go2rtc)
+#   8655  — WebRTC (TCP/UDP, moved from 8555: same reason)
 #   5353  — mDNS (UDP)
 
 services:
@@ -16,6 +16,11 @@ services:
     container_name: matter_go2rtc
     restart: unless-stopped
     network_mode: host
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "44"
+      - "990"
     volumes:
       # Read-only: app re-registers streams via API on boot; prevents go2rtc from stripping webrtc config.
       - ./data/go2rtc.yaml:/config/go2rtc.yaml:ro

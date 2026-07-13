@@ -21,7 +21,7 @@ RUN CGO_ENABLED=0 go build -ldflags "-s -w" -trimpath -o go2rtc .
 
 FROM python:${PYTHON_VERSION}-alpine AS base
 
-RUN apk add --no-cache tini ffmpeg bash curl jq alsa-plugins-pulse font-droid
+RUN apk add --no-cache tini ffmpeg bash curl jq alsa-plugins-pulse font-droid mesa-va-gallium libva-utils
 
 COPY --from=build /build/go2rtc /usr/local/bin/
 
